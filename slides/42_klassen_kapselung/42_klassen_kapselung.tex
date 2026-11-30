@@ -291,7 +291,7 @@ Diese tauchen dann wieder in \pythonil{error} auf.}}}%%
 \item In ersten Schritt berechnen wir~\pythonil{t = sum + value}, also \pythonil{t = 0 + 1e18}, also \pythonil{t = 1e18}.%
 %
 \item<17-> Dann setzen wir \pythonil{error = (sum - t) + value}, woraus dann \pythonil{error = (0 - 1e18) + 1e18} wird, was uns \pythonil{error = 0.0} gibt.%
-\item<18-> Wir setzen also \pythonil{sum = 1e18}, also \pythonil{sum = 1e18}.%
+\item<18-> Wir setzen also \pythonil{sum = 1e18}.%
 \item<19-> \pythonil{cs}, was \pythonil{0} war, wird \pythonil{0 + 0.0}, und ist somit \pythonil{cs = 0.0}.%
 \end{enumerate}}%
 %
@@ -655,7 +655,7 @@ Alle internen Attribute und Methoden einer Klasse sollte nicht von außen zugän
 %
 \item<7-> Wir können auch mehrere \pythonil{KahanSum}-Objekte auf einmal verwenden.%
 %
-\item<8-> Wenn wir \DEzB\ einen Datenstrom haben, dann könnten wir zwei Instanzen von \pythonil{KahanSum} verwenden, um die Zahlen (in dereinen) zu addieren und um deren Quadrate aufzusummieren (in der anderen Instanz), was durchaus nützlich seien kann, wenn wir \DEzB\ die \glslink{sampleVar}{Sample-Varianz} bestimmen wollen.%
+\item<8-> Wenn wir \DEzB\ einen Datenstrom haben, dann könnten wir zwei Instanzen von \pythonil{KahanSum} verwenden, um die Zahlen in der einen Summe zu addieren und um deren Quadrate in der anderen Instanz aufzusummieren, was durchaus nützlich seien kann, wenn wir \DEzB\ die \glslink{sampleVar}{Sample-Varianz} bestimmen wollen.%
 \end{itemize}%
 \end{frame}%
 %
@@ -746,7 +746,7 @@ Alle internen Attribute und Methoden einer Klasse sollte nicht von außen zugän
 }%
 %
 \only<-21>{%
-\item<21-> Dort haben wir gelernt, dass wenn wir die Summe direkt berechnen, einfach \pythonil{0.0} rauskommt.%
+\item<21-> Dort haben wir gelernt, dass wenn wir die Summe direkt berechnen, \pythonil{0.0} rauskommt.%
 }%
 %
 \only<-22>{%
@@ -793,26 +793,30 @@ Alle internen Attribute und Methoden einer Klasse sollte nicht von außen zugän
 }%
 %
 \only<-7>{%
-\item<4-> \pythonilIdx{sum} liefert \pythonil{0.0} für die Summe von \pythonil{[1e+18, 1, -1e+18]} und auch für \pythonil{[1e+36, 1e+18, 1,} \pythonil{-1e+36, -1e+18]}.%
+\item<4-> Früher lieferte \pythonilIdx{sum} \pythonil{0.0} für die Summe von \pythonil{[1e+18, 1, -1e+18]} und auch für \pythonil{[1e+36, 1e+18, 1,} \pythonil{-1e+36, -1e+18]}.%
 }%
 %
 \only<-8>{%
-\item<5-> \pythonil{KahanSum} und \pythonilIdx{fsum} können für beide Fälle korrekt \pythonil{1.0} ausrechnen.%
+\item<5-> Seit \python~3.12 verwendet es jedoch eine \citeauthor{N1974REVZSES}-Summe mit Fehlerterm 1.~Ordnung, kann also jetzt zumindest bei der ersten Summe auch~1 berechnen\cite{PSF:P3D:WNIP:WNIP31OLC}.%
 }%
 %
 \only<-9>{%
-\item<6-> Wenn wir aber noch größere Zahlen mit einbeziehen und \DEzB\ die Summe über \pythonil{[1e+36, 1e+72, 1e+18,} \pythonil{-1e+36, -1e+72, 1,} \pythonil{-1e+18]} berechnen, dann liefert unsere \pythonil{KahanSum} \pythonil{0.0} anstatt des korrekten Ergebnisses \pythonil{1.0}.%
+\item<6-> \pythonil{KahanSum} und \pythonilIdx{fsum} können für beide Fälle korrekt \pythonil{1.0} ausrechnen.%
 }%
 %
 \only<-10>{%
-\item<7-> \pythonilIdx{fsum} finded das richtige Ergebnis, wohingegen \pythonilIdx{sum} mit \pythonil{-1e18} weit daneben liegt.%
+\item<7-> Wenn wir aber noch größere Zahlen mit einbeziehen und \DEzB\ die Summe über \pythonil{[1e+36, 1e+72, 1e+18,} \pythonil{-1e+36, -1e+72, 1,} \pythonil{-1e+18]} berechnen, dann liefert unsere \pythonil{KahanSum} \pythonil{0.0} anstatt des korrekten Ergebnisses \pythonil{1.0}.%
 }%
 %
-\item<8-> Zuletzt addieren wir noch \pythonil{[1, -1e-16,} \pythonil{1e-16, 1e-16]}.%
+\only<-11>{%
+\item<8-> \pythonilIdx{fsum} findet das richtige Ergebnis, wohingegen \pythonilIdx{sum} mit \pythonil{-1e18} weit daneben liegt.%
+}%
 %
-\item<9-> Alle drei Methoden liefern \pythonil{1.0}, wohingegen das genaue Ergebnis $1+10^{-16}$ wäre.%
+\item<9-> Zuletzt addieren wir noch \pythonil{[1, -1e-16,} \pythonil{1e-16, 1e-16]}.%
 %
-\item<10-> Dies kann allerdings nicht mit dem Datentyp \pythonil{float} dargestellt werden, also sind die Ergebnisse schon richtig.%
+\item<10-> Alle drei Methoden liefern \pythonil{1.0}, wohingegen das genaue Ergebnis $1+10^{-16}$ wäre.%
+%
+\item<11-> Dies kann allerdings nicht mit dem Datentyp \pythonil{float} dargestellt werden, also sind die Ergebnisse schon richtig.%
 \end{itemize}%
 }}%
 %

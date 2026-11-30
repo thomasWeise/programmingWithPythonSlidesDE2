@@ -23,7 +23,7 @@
 %
 \item<2-> Darüber hinaus haben wir auch verschiedene Arten von Kollektionen gelernt, die mehrere Elemente enthalten können.%
 %
-\item<3-> In vielen Situationen haben wir es jedoch mit Daten zu tun, von keinem der obigen Strukturen vernünftig repräsentiert werden können.%
+\item<3-> In vielen Situationen haben wir es jedoch mit Daten zu tun, von keiner der obigen Strukturen vernünftig repräsentiert werden können.%
 %
 \item<4-> Viele Datentypen sind im Grunde Strukturen, die mehrere Elemente, die miteinander in einer semantischen Beziehung stehen, verbinden.%
 %
@@ -146,7 +146,7 @@
 %
 \item<4-> Für jedes Ausgabeformat könnten wir eine Unterklasse von dieser Basisklasse ableiten, die die Operationen dann entsprechend implementiert.%
 %
-\item<5-> Der Benutzerkode könnte dann Dokumente aller Typen einheitlich benutzen, denn alle wären Instanzen von \pythonil{Document} with exactly the same operations.%
+\item<5-> Der Benutzerkode könnte dann Dokumente aller Typen einheitlich benutzen, denn alle wären Instanzen von \pythonil{Document} mit genau den gleichen Methoden.%
 %
 \item<6-> Alle formatspezifischen Dinge wären unsichtbar für den Benutzer, genauso, wie es auch seien sollte.%
 %
@@ -220,7 +220,7 @@
 \only<-11>{%
 \uncover<9->{%
 \bestPractice{className}{\sloppy%
-Klassennamen sollten der \inQuotes{CapWords}-Konvention folgen, die auch oft \emph{Camel Case} genannt wird\scite{ZZH2021AESOTUAEOISIP}, also aussehen wir \pythonil{MyClass} oder \pythonil{UniversityDepartment}, aber \alert{nicht} wie \pythonil{my_class} der \pythonil{university_department}~\scite{PEP8}.}%
+Klassennamen sollten der \inQuotes{CapWords}-Konvention folgen, die auch oft \emph{Camel Case} genannt wird\scite{ZZH2021AESOTUAEOISIP}, also aussehen wir \pythonil{MyClass} oder \pythonil{UniversityDepartment}, aber \alert{nicht} wie \pythonil{my_class} oder \pythonil{university_department}~\scite{PEP8}.}%
 }}%
 %
 \uncover<10->{%
@@ -317,7 +317,7 @@ Klassennamen sollten der \inQuotes{CapWords}-Konvention folgen, die auch oft \em
 \item<32-> Dabei müssen wir Werte für alle Parameter von \dunder{init} angeben, außer für \pythonil{self}.%
 }%
 %
-\item<33-> Wir können Objekte der Klasse dann genauso wie normale Werte verwenden und sie \DEzB\ in Variablen speicher.%
+\item<33-> Wir können Objekte der Klasse dann genauso wie normale Werte verwenden und sie \DEzB\ in Variablen speichern.%
 %
 \item<34-> Wir können den Klassennamen auch als \glslink{typeHint}{Type Hint} verwenden, denn ersteht ja für einen normalen Datentyp.%
 %
@@ -698,7 +698,7 @@ Ein initialer Wert muss dort jedem Attribut sofort zugewiesen werden.%
 \uncover<38-39>{
 \bestPractice{attributeTypeHint}{%
 Jedes Attribute eines Objekts muss mit einem \glslink{typeHint}{Type Hint} annotiert werden, wenn es im Initialisierer \dunder{init} erstellt wird\scite{LM2024WTMD}.\uncover<39->{ %
-Dabei funktionieren Type Hints genau wir bei normalen Variablen.}}%
+Dabei funktionieren Type Hints genau wie bei normalen Variablen.}}%
 }%
 }%
 %
@@ -856,7 +856,7 @@ Andernfalls werden der \python-Interpreter und Werkzeuge zur statischen Kode-Ana
 }%
 %
 \only<-32>{%
-\item<28-> Diesmal übergeben wir die Argumente via die Parameternamen, schreiben also \pythonil{x=8} und \pythonil{y=7}.%
+\item<28-> Diesmal übergeben wir die Argumente via die Parameternamen, schreiben also \pythonil{x=7} und \pythonil{y=8}.%
 }%
 %
 \only<-33>{%
